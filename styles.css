@@ -1,0 +1,292 @@
+/* Clock 14 Glance — Meta Ray-Ban Display 600x600 additive waveguide display.
+ * Visual rules (§8):
+ * - html/body #000 (pure black = transparent on additive optics)
+ * - No filled background on any element except .status-pill (<= 260x56 px)
+ * - Headline numeral >= 120px (target 140px); locked text >= 36px; all text >= 28px
+ * - Line-height >= 1.15; wrap, never truncate; 24px inset; static layout only.
+ */
+
+:root {
+  --fg: #ffffff;
+  --warn: #ffc24a;
+  --out: #ff6b5e;
+  --pill-bg: #1e1e1e;
+  --border: #ffffff;
+}
+
+html[data-night="1"] {
+  --fg: #c8c8c8;
+  --pill-bg: #161616;
+  --border: #c8c8c8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: #000000;
+  color: var(--fg);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 28px;
+  line-height: 1.2;
+  width: 100%;
+  min-height: 100%;
+}
+
+#root {
+  width: 600px;
+  max-width: 100vw;
+  min-height: 600px;
+  margin: 0 auto;
+  padding: 24px;
+  background: transparent;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 552px;
+  gap: 16px;
+  background: transparent;
+}
+
+/* Glance screen (all text >= 36px so locked mode never dips below floor) */
+.screen-glance {
+  font-size: 36px;
+}
+
+.top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  max-width: 260px;
+  max-height: 56px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--fg);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.glance-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: transparent;
+}
+
+.glance-num {
+  font-size: 140px;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+  overflow-wrap: break-word;
+}
+
+.glance-headline {
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--fg);
+  overflow-wrap: break-word;
+}
+
+.tone-warn .glance-num,
+.tone-warn .glance-headline,
+.tone-warn .glance-tag-warn {
+  color: var(--warn);
+}
+
+.tone-out .glance-num,
+.tone-out .glance-headline {
+  color: var(--out);
+}
+
+.glance-sub {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--fg);
+}
+
+.glance-line {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--fg);
+  overflow-wrap: break-word;
+}
+
+.glance-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: transparent;
+}
+
+.glance-tag {
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.15;
+  padding: 4px 12px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--fg);
+}
+
+.glance-tag-warn {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.glance-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: transparent;
+}
+
+.glance-age {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--fg);
+}
+
+/* Clocks screen (all text >= 28px) */
+.screen-title {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.clocks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  list-style: none;
+  background: transparent;
+}
+
+.clock-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border);
+  background: transparent;
+}
+
+.clock-label {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.clock-val {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-state {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+/* Glasses (info / pair) screen (all text >= 28px) */
+.glasses-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: transparent;
+}
+
+.glasses-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: transparent;
+}
+
+.glasses-note {
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.glasses-meta {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.glasses-code {
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.glasses-error {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--out);
+}
+
+.glasses-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: transparent;
+}
+
+.gbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border: 3px solid var(--border);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  cursor: pointer;
+}
+
+.gbtn:focus,
+.gbtn:focus-visible {
+  outline: 4px solid var(--warn);
+  outline-offset: 4px;
+}
+
+.gbtn-danger {
+  border-color: var(--out);
+  color: var(--out);
+}
